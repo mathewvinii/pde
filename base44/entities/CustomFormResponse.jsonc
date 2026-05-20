@@ -1,0 +1,90 @@
+{
+  "name": "CustomFormResponse",
+  "type": "object",
+  "description": "\u26a0\ufe0f ENTIDADE LEGADA \u2014 Mantida exclusivamente para compatibilidade retroativa com registros hist\u00f3ricos criados antes de Mai/2025. N\u00c3O usar para novos fluxos. N\u00c3O criar novos registros operacionais nesta entidade. A fonte oficial para respostas de formul\u00e1rios customizados \u00e9 o campo 'custom_form_responses' dentro da entidade 'Evaluation' (evaluationType='Custom'). Esta entidade n\u00e3o deve ser removida para preservar hist\u00f3rico existente.",
+  "properties": {
+    "formId": {
+      "type": "string",
+      "description": "[LEGADO] ID do formul\u00e1rio respondido. Refer\u00eancia hist\u00f3rica."
+    },
+    "formTitle": {
+      "type": "string",
+      "description": "[LEGADO] T\u00edtulo do formul\u00e1rio no momento da resposta."
+    },
+    "clientName": {
+      "type": "string",
+      "description": "[LEGADO] Nome do cliente avaliado."
+    },
+    "state": {
+      "type": "string",
+      "description": "[LEGADO] Estado (UF) do cliente."
+    },
+    "resale": {
+      "type": "string",
+      "description": "[LEGADO] Revenda vinculada."
+    },
+    "evaluatorName": {
+      "type": "string",
+      "description": "[LEGADO] Nome do avaliador."
+    },
+    "evaluatorNickname": {
+      "type": "string",
+      "description": "[LEGADO] Apelido do avaliador (prioridade de exibi\u00e7\u00e3o)."
+    },
+    "evaluatorRole": {
+      "type": "string",
+      "description": "[LEGADO] Cargo do avaliador."
+    },
+    "score": {
+      "type": "number",
+      "description": "[LEGADO] Pontua\u00e7\u00e3o total da resposta.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "responses": {
+      "type": "array",
+      "description": "[LEGADO] Respostas individuais \u00e0s perguntas do formul\u00e1rio. Para novos registros, usar Evaluation.custom_form_responses.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "questionId": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "photoUrl": {
+            "type": "string"
+          },
+          "conditionalResponses": {
+            "type": "array",
+            "description": "[LEGADO] Respostas para campos condicionais de cada op\u00e7\u00e3o selecionada.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "optionText": {
+                  "type": "string",
+                  "description": "Texto da op\u00e7\u00e3o que gerou este campo condicional."
+                },
+                "fieldType": {
+                  "type": "string",
+                  "description": "Tipo do campo condicional (text, textarea, number, date)."
+                },
+                "value": {
+                  "type": "string",
+                  "description": "Valor inserido no campo condicional."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "evaluationDate": {
+      "type": "string",
+      "format": "date",
+      "description": "[LEGADO] Data da avalia\u00e7\u00e3o."
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,194 @@
+{
+  "name": "Client",
+  "type": "object",
+  "properties": {
+    "companyName": {
+      "type": "string",
+      "description": "Raz\u00e3o Social do Ponto de Venda"
+    },
+    "fantasyName": {
+      "type": "string",
+      "description": "Nome Fantasia do Ponto de Venda"
+    },
+    "channel": {
+      "type": "string",
+      "description": "Nome do Canal FDS ao qual o PDV pertence"
+    },
+    "codeERP": {
+      "type": "string",
+      "description": "C\u00f3digo ERP \u00fanico do cliente"
+    },
+    "codeBWHNK": {
+      "type": "string",
+      "description": "C\u00f3digo do cliente no sistema BW HNK (opcional)"
+    },
+    "state": {
+      "type": "string",
+      "description": "Estado (UF) de localiza\u00e7\u00e3o do PDV"
+    },
+    "city": {
+      "type": "string",
+      "description": "Cidade de localiza\u00e7\u00e3o do PDV"
+    },
+    "address": {
+      "type": "string",
+      "description": "Endere\u00e7o completo do PDV"
+    },
+    "revendaId": {
+      "type": "string",
+      "description": "ID da Revenda \u00e0 qual o PDV est\u00e1 vinculado"
+    },
+    "resaleName": {
+      "type": "string",
+      "description": "Nome da Revenda vinculada (denormalizado para exibi\u00e7\u00e3o)"
+    },
+    "resaleCode": {
+      "type": "string",
+      "description": "C\u00f3digo da Revenda vinculada (denormalizado para exibi\u00e7\u00e3o)"
+    },
+    "latitude": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Coordenada de latitude do PDV"
+    },
+    "longitude": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Coordenada de longitude do PDV"
+    },
+    "prioritizationMatrix": {
+      "type": "string",
+      "description": "Nome da Classifica\u00e7\u00e3o do PDV na Matriz de Prioriza\u00e7\u00e3o (da entidade PrioritizationMatrix)"
+    },
+    "managerUserId": {
+      "type": "string",
+      "description": "ID do Usu\u00e1rio (Gerente) respons\u00e1vel pelo PDV"
+    },
+    "managerName": {
+      "type": "string",
+      "description": "Nome do Gerente respons\u00e1vel (denormalizado)"
+    },
+    "tradeUserId": {
+      "type": "string",
+      "description": "ID do Usu\u00e1rio (Trade Marketing) respons\u00e1vel pelo PDV"
+    },
+    "tradeName": {
+      "type": "string",
+      "description": "Nome do Trade Marketing respons\u00e1vel (denormalizado)"
+    },
+    "supervisorUserId": {
+      "type": "string",
+      "description": "ID do Usu\u00e1rio (Supervisor) respons\u00e1vel pelo PDV"
+    },
+    "supervisorName": {
+      "type": "string",
+      "description": "Nome do Supervisor respons\u00e1vel (denormalizado)"
+    },
+    "salespersonUserId": {
+      "type": "string",
+      "description": "ID do Usu\u00e1rio (Vendedor) respons\u00e1vel pelo PDV"
+    },
+    "salespersonName": {
+      "type": "string",
+      "description": "Nome do Vendedor respons\u00e1vel (denormalizado)"
+    },
+    "diaVisita": {
+      "type": "string",
+      "enum": [
+        "segunda",
+        "terca",
+        "quarta",
+        "quinta",
+        "sexta",
+        "sabado",
+        "domingo"
+      ],
+      "description": "Dia da semana para visita planejada"
+    },
+    "frequenciaVisita": {
+      "type": "string",
+      "enum": [
+        "semanal",
+        "quinzenal",
+        "mensal",
+        "bipasse"
+      ],
+      "description": "Frequ\u00eancia de visita ao cliente"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativo",
+        "inativo",
+        "prospeccao"
+      ],
+      "default": "ativo",
+      "description": "Status atual do Ponto de Venda"
+    }
+  },
+  "required": [
+    "companyName",
+    "fantasyName",
+    "channel",
+    "state",
+    "city",
+    "revendaId",
+    "resaleName",
+    "resaleCode",
+    "status",
+    "codeERP"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.revendaId": {
+            "$in": "{{user.data.revendaIds}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.revendaId": {
+            "$in": "{{user.data.revendaIds}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.revendaId": {
+            "$in": "{{user.data.revendaIds}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

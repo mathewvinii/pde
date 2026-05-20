@@ -1,0 +1,52 @@
+{
+  "name": "MaterialMerch",
+  "type": "object",
+  "properties": {
+    "codigo_material": {
+      "type": "string",
+      "description": "C\u00f3digo \u00fanico do material",
+      "unique": true
+    },
+    "descricao_material": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o detalhada do material"
+    },
+    "tipo_material": {
+      "type": "string",
+      "enum": [
+        "Material Leve",
+        "Semi Dur\u00e1vel",
+        "Material Pesado"
+      ],
+      "description": "Tipo do material de merchandising"
+    },
+    "imagem_material": {
+      "type": "string",
+      "format": "url",
+      "description": "URL da imagem do material"
+    }
+  },
+  "required": [
+    "codigo_material",
+    "descricao_material",
+    "tipo_material"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

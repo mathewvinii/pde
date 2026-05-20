@@ -1,0 +1,222 @@
+{
+  "name": "Evaluation",
+  "type": "object",
+  "properties": {
+    "evaluationDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Data da avalia\u00e7\u00e3o"
+    },
+    "state": {
+      "type": "string",
+      "description": "Estado (UF) da avalia\u00e7\u00e3o"
+    },
+    "resaleName": {
+      "type": "string",
+      "description": "Nome da Revenda"
+    },
+    "channel": {
+      "type": "string",
+      "description": "Canal de venda"
+    },
+    "clientType": {
+      "type": "string",
+      "description": "Tipo de Cliente"
+    },
+    "pillar": {
+      "type": "string",
+      "description": "Pilar avaliado (para avalia\u00e7\u00f5es de execu\u00e7\u00e3o)"
+    },
+    "evaluatorRole": {
+      "type": "string",
+      "description": "Cargo do avaliador"
+    },
+    "evaluatorName": {
+      "type": "string",
+      "description": "Nome do usu\u00e1rio avaliador"
+    },
+    "evaluatorNickname": {
+      "type": "string",
+      "description": "Apelido do avaliador (prioridade de exibi\u00e7\u00e3o)"
+    },
+    "salespersonName": {
+      "type": "string",
+      "description": "Nome do Vendedor vinculado ao Ponto de Venda"
+    },
+    "salespersonNickname": {
+      "type": "string",
+      "description": "Apelido do vendedor (prioridade de exibi\u00e7\u00e3o)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Aprovada",
+        "Pendente",
+        "Reprovada",
+        "Enviada"
+      ],
+      "description": "Status da avalia\u00e7\u00e3o"
+    },
+    "clientName": {
+      "type": "string",
+      "description": "Nome do cliente/ponto de venda"
+    },
+    "clientId": {
+      "type": "string",
+      "description": "ID do Cliente"
+    },
+    "clientLatitude": {
+      "type": "number",
+      "description": "Latitude do cliente"
+    },
+    "clientLongitude": {
+      "type": "number",
+      "description": "Longitude do cliente"
+    },
+    "score": {
+      "type": "number",
+      "description": "Pontua\u00e7\u00e3o da avalia\u00e7\u00e3o (0-100)"
+    },
+    "evaluationType": {
+      "type": "string",
+      "enum": [
+        "Trade",
+        "Promotor",
+        "Custom"
+      ],
+      "description": "Tipo de avalia\u00e7\u00e3o (Trade, Promotor, Formul\u00e1rio Customizado)",
+      "default": "Trade"
+    },
+    "criteria_results": {
+      "type": "array",
+      "description": "Resultados dos crit\u00e9rios para avalia\u00e7\u00f5es de Trade/Promotor",
+      "items": {
+        "type": "object",
+        "properties": {
+          "criteria_id": {
+            "type": "string"
+          },
+          "criteria_title": {
+            "type": "string"
+          },
+          "pillar": {
+            "type": "string"
+          },
+          "is_completed": {
+            "type": "boolean"
+          },
+          "image_url": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "formId": {
+      "type": "string",
+      "description": "ID do formul\u00e1rio customizado (se evaluationType for Custom)"
+    },
+    "formTitle": {
+      "type": "string",
+      "description": "T\u00edtulo do formul\u00e1rio customizado"
+    },
+    "custom_form_responses": {
+      "type": "array",
+      "description": "FONTE OFICIAL de respostas para avalia\u00e7\u00f5es Custom (evaluationType=Custom). A entidade CustomFormResponse \u00e9 legado e n\u00e3o deve ser usada para novos registros.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "questionId": {
+            "type": "string"
+          },
+          "question_text": {
+            "type": "string",
+            "description": "O texto completo da pergunta"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "photoUrl": {
+            "type": "string"
+          },
+          "conditionalResponses": {
+            "type": "array",
+            "description": "Respostas para campos condicionais de op\u00e7\u00f5es de checklist",
+            "items": {
+              "type": "object",
+              "properties": {
+                "optionText": {
+                  "type": "string"
+                },
+                "fieldType": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pendingSync": {
+      "type": "boolean",
+      "default": false,
+      "description": "Indica se a avalia\u00e7\u00e3o est\u00e1 pendente de envio/sincroniza\u00e7\u00e3o"
+    },
+    "reprovalReason": {
+      "type": "string",
+      "description": "Justificativa caso a avalia\u00e7\u00e3o seja reprovada"
+    },
+    "observations": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es adicionais sobre a avalia\u00e7\u00e3o"
+    }
+  },
+  "required": [
+    "evaluationDate",
+    "status",
+    "clientName",
+    "evaluationType"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.revendaId": {
+            "$in": "{{user.data.revendaIds}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

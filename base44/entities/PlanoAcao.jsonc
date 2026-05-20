@@ -1,0 +1,159 @@
+{
+  "name": "PlanoAcao",
+  "type": "object",
+  "properties": {
+    "insightReportId": {
+      "type": "string",
+      "description": "ID do InsightReport que originou este plano"
+    },
+    "formId": {
+      "type": "string",
+      "description": "ID do formul\u00e1rio"
+    },
+    "formTitle": {
+      "type": "string",
+      "description": "T\u00edtulo do formul\u00e1rio"
+    },
+    "analysisSubjectName": {
+      "type": "string",
+      "description": "Nome do vendedor/avaliador"
+    },
+    "analysisType": {
+      "type": "string",
+      "enum": [
+        "Vendedor",
+        "Avaliador"
+      ]
+    },
+    "period": {
+      "type": "string",
+      "description": "Per\u00edodo de refer\u00eancia YYYY-MM"
+    },
+    "objetivos": {
+      "type": "string",
+      "description": "Objetivos do plano definidos pelo gestor"
+    },
+    "acoes": {
+      "type": "array",
+      "description": "Lista de a\u00e7\u00f5es do plano",
+      "items": {
+        "type": "object",
+        "properties": {
+          "descricao": {
+            "type": "string"
+          },
+          "prazo": {
+            "type": "string"
+          },
+          "responsavel": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pendente",
+              "em_andamento",
+              "concluida"
+            ]
+          }
+        }
+      }
+    },
+    "acompanhamentos": {
+      "type": "array",
+      "description": "Registros de acompanhamento do plano",
+      "items": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nota": {
+            "type": "string"
+          },
+          "autorNome": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "em_andamento",
+        "concluido",
+        "cancelado"
+      ],
+      "default": "em_andamento"
+    },
+    "coachingSuggestions": {
+      "type": "string",
+      "description": "Sugest\u00f5es de coaching geradas pela IA"
+    },
+    "evolutionAnalysis": {
+      "type": "string",
+      "description": "JSON com an\u00e1lise comparativa de evolu\u00e7\u00e3o gerada pela IA"
+    },
+    "createdByUserId": {
+      "type": "string"
+    },
+    "createdByUserName": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "insightReportId",
+    "formId",
+    "analysisSubjectName",
+    "period",
+    "objetivos",
+    "createdByUserId"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.createdByUserId": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.createdByUserId": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.analysisSubjectName": "{{user.full_name}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.createdByUserId": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

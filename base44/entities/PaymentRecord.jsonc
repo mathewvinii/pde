@@ -1,0 +1,68 @@
+{
+  "name": "PaymentRecord",
+  "type": "object",
+  "properties": {
+    "revendaId": {
+      "type": "string",
+      "description": "ID da Revenda que realizou o pagamento"
+    },
+    "paymentDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Data em que o pagamento foi registrado/confirmado"
+    },
+    "monthReference": {
+      "type": "string",
+      "description": "M\u00eas de refer\u00eancia do pagamento (ex: 2024-07)"
+    },
+    "amountPaid": {
+      "type": "number",
+      "description": "Valor total pago"
+    },
+    "numberOfLicensesBilled": {
+      "type": "number",
+      "description": "Quantidade de licen\u00e7as (usu\u00e1rios) cobradas neste pagamento"
+    },
+    "valuePerLicenseBilled": {
+      "type": "number",
+      "description": "Valor por licen\u00e7a no momento da cobran\u00e7a"
+    },
+    "paymentMethod": {
+      "type": "string",
+      "description": "M\u00e9todo de pagamento (ex: Boleto, PIX, Manual)"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es sobre o pagamento (ex: n\u00ba da transa\u00e7\u00e3o)"
+    }
+  },
+  "required": [
+    "revendaId",
+    "paymentDate",
+    "monthReference",
+    "amountPaid",
+    "numberOfLicensesBilled"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

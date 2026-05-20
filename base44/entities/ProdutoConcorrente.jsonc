@@ -1,0 +1,63 @@
+{
+  "name": "ProdutoConcorrente",
+  "type": "object",
+  "properties": {
+    "concorrenteId": {
+      "type": "string",
+      "description": "ID da entidade Concorrente \u00e0 qual o produto pertence"
+    },
+    "concorrenteNome": {
+      "type": "string",
+      "description": "Nome do Concorrente (denormalizado para facilitar a listagem)"
+    },
+    "nome": {
+      "type": "string",
+      "description": "Nome do produto (ex: Skol Pilsen, Brahma Duplo Malte)"
+    },
+    "volume": {
+      "type": "string",
+      "description": "Volume da embalagem (ex: 350ml, 600ml, 1L)"
+    },
+    "tipo_embalagem": {
+      "type": "string",
+      "description": "Tipo de embalagem (ex: Lata, Long Neck, Garrafa Retorn\u00e1vel)"
+    },
+    "categoria": {
+      "type": "string",
+      "description": "Categoria do produto (ex: Pilsen, Puro Malte, IPA)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativo",
+        "inativo"
+      ],
+      "default": "ativo",
+      "description": "Status do produto"
+    }
+  },
+  "required": [
+    "concorrenteId",
+    "concorrenteNome",
+    "nome",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

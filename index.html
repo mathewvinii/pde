@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- PWA: Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- PWA: Ícones -->
+    <link rel="icon" type="image/png" sizes="512x512" href="https://media.base44.com/images/public/6827a4a30296ae9c0a68c4c0/24b7a205d_901694_PDE_Trade_Vision_Logo_HQ.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://media.base44.com/images/public/6827a4a30296ae9c0a68c4c0/24b7a205d_901694_PDE_Trade_Vision_Logo_HQ.png" />
+    <link rel="apple-touch-icon" href="https://media.base44.com/images/public/6827a4a30296ae9c0a68c4c0/24b7a205d_901694_PDE_Trade_Vision_Logo_HQ.png" />
+
+    <!-- Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- PWA: Theme e cores -->
+    <!-- Inter Font — Enterprise Grade -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <meta name="theme-color" content="#0B1F4D" />
+    <meta name="background-color" content="#F5F7FA" />
+    <meta name="msapplication-TileColor" content="#0B1F4D" />
+
+    <!-- PWA: iOS Safari -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PDE Trade Vision" />
+
+    <!-- PWA: Android / genérico -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="PDE Trade Vision" />
+
+    <!-- SEO básico -->
+    <meta name="description" content="Plataforma de Execução Trade — Fotografia de Sucesso, avaliações em campo e inteligência de mercado." />
+
+    <title>PDE - TRADE VISION</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', async () => {
+          try {
+            // Registrar service worker
+            const reg = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+
+            // Detectar nova versão disponível e forçar atualização
+            reg.addEventListener('updatefound', () => {
+              const newWorker = reg.installing;
+              if (newWorker) {
+                newWorker.addEventListener('statechange', () => {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    // Nova versão disponível: forçar reload silencioso
+                    newWorker.postMessage({ type: 'SKIP_WAITING' });
+                  }
+                });
+              }
+            });
+
+            // Quando o SW assumir controle, recarregar a página uma vez
+            let refreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+              if (!refreshing) {
+                refreshing = true;
+                window.location.reload();
+              }
+            });
+          } catch (err) {
+            console.warn('[SW] Registro falhou:', err);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

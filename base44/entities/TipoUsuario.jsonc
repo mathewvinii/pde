@@ -1,0 +1,109 @@
+{
+  "name": "TipoUsuario",
+  "type": "object",
+  "description": "\ud83c\udff7\ufe0f CAMADA DE PERMISS\u00d5ES \u2014 PERFIL BASE (N\u00edvel 2 de 3). Define o conjunto padr\u00e3o de permiss\u00f5es e configura\u00e7\u00f5es de interface para um grupo de usu\u00e1rios. Funciona como template de permiss\u00f5es: todos os usu\u00e1rios deste tipo herdam estas permiss\u00f5es, salvo exce\u00e7\u00f5es individuais definidas em User.permissoes. Hierarquia: admin (role) > User.permissoes (individual) > TipoUsuario.permissoes (template) > fallback (libera).",
+  "properties": {
+    "nome": {
+      "type": "string",
+      "description": "Nome do perfil de usu\u00e1rio. Exemplos: Promotor, Supervisor, Gerente, Trade Marketing, Administrador. Deve ser \u00fanico e descritivo do papel operacional."
+    },
+    "descricao": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o das responsabilidades operacionais deste perfil no sistema. Usado para documenta\u00e7\u00e3o e orienta\u00e7\u00e3o de configura\u00e7\u00e3o."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativo",
+        "inativo"
+      ],
+      "default": "ativo",
+      "description": "Status do perfil. Perfis inativos n\u00e3o s\u00e3o apresentados em seletores, mas s\u00e3o preservados para compatibilidade com usu\u00e1rios existentes."
+    },
+    "permissoes": {
+      "type": "object",
+      "description": "\ud83d\udd10 PERMISS\u00d5ES PADR\u00c3O DO PERFIL \u2014 Define o conjunto base de permiss\u00f5es para todos os usu\u00e1rios deste tipo. Chave = nome da p\u00e1gina ou m\u00f3dulo (ex: 'Dashboard', 'FotografiaDeSucesso'). Valor = objeto com a\u00e7\u00f5es permitidas. Pode ser sobrescrito por User.permissoes para exce\u00e7\u00f5es individuais. Fallback: se m\u00f3dulo n\u00e3o estiver definido aqui nem em User.permissoes, o sistema libera acesso por padr\u00e3o (para n\u00e3o bloquear m\u00f3dulos novos inadvertidamente).",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "visualizar": {
+            "type": "boolean",
+            "default": false
+          },
+          "criar": {
+            "type": "boolean",
+            "default": false
+          },
+          "editar": {
+            "type": "boolean",
+            "default": false
+          },
+          "excluir": {
+            "type": "boolean",
+            "default": false
+          },
+          "executar": {
+            "type": "boolean",
+            "default": false
+          },
+          "aprovar": {
+            "type": "boolean",
+            "default": false
+          },
+          "exportar": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    "mobileAppConfig": {
+      "type": "object",
+      "description": "Configura\u00e7\u00e3o da interface mobile para este perfil. Define quais elementos s\u00e3o vis\u00edveis na navbar e na tela inicial do app m\u00f3vel.",
+      "properties": {
+        "navbarButtons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "IDs dos bot\u00f5es vis\u00edveis na navbar inferior do app mobile. M\u00e1ximo 5 bot\u00f5es recomendados para boa usabilidade."
+        },
+        "homeShortcuts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "IDs dos atalhos r\u00e1pidos exibidos na tela inicial do app mobile para este perfil."
+        },
+        "showTradeResults": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exibir se\u00e7\u00e3o de resultados de execu\u00e7\u00e3o trade na home mobile (KPIs, pilares FDS, canais)."
+        },
+        "showAssessmentResults": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exibir se\u00e7\u00e3o de acompanhamento de rotas assessment na home mobile."
+        },
+        "showDicas": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exibir atalho para dicas de execu\u00e7\u00e3o na home mobile."
+        },
+        "showGamificacao": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exibir painel de gamifica\u00e7\u00e3o e conquistas na home mobile."
+        }
+      }
+    },
+    "ordem": {
+      "type": "number",
+      "description": "Ordem de exibi\u00e7\u00e3o do perfil na listagem administrativa.",
+      "default": 0
+    }
+  },
+  "required": [
+    "nome"
+  ]
+}

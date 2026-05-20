@@ -1,0 +1,77 @@
+{
+  "name": "FotografiaSucesso",
+  "type": "object",
+  "properties": {
+    "canalId": {
+      "type": "string",
+      "description": "ID do Canal (da entidade Canal) ao qual esta FDS pertence"
+    },
+    "canalNome": {
+      "type": "string",
+      "description": "Nome do Canal (denormalizado para f\u00e1cil listagem)"
+    },
+    "estado": {
+      "type": "string",
+      "description": "Estado (UF) para o qual esta FDS se aplica"
+    },
+    "descricaoGeral": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o geral ou nome do programa FDS (ex: FDS Ver\u00e3o 2024 BA)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativo",
+        "inativo"
+      ],
+      "default": "ativo",
+      "description": "Status deste programa de Fotografia de Sucesso"
+    },
+    "maxPontosPorPilar": {
+      "type": "object",
+      "description": "Pontua\u00e7\u00e3o m\u00e1xima configurada por pilar de avalia\u00e7\u00e3o",
+      "properties": {
+        "PRESEN\u00c7A": {
+          "type": "number",
+          "default": 0
+        },
+        "POSICIONAMENTO": {
+          "type": "number",
+          "default": 0
+        },
+        "VISIBILIDADE": {
+          "type": "number",
+          "default": 0
+        },
+        "PRE\u00c7O": {
+          "type": "number",
+          "default": 0
+        }
+      }
+    }
+  },
+  "required": [
+    "canalId",
+    "canalNome",
+    "estado",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

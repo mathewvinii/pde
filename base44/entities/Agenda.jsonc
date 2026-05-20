@@ -1,0 +1,65 @@
+{
+  "name": "Agenda",
+  "type": "object",
+  "properties": {
+    "promoterId": {
+      "type": "string",
+      "description": "ID do promotor (User ID)"
+    },
+    "promoterName": {
+      "type": "string",
+      "description": "Nome do promotor"
+    },
+    "clientId": {
+      "type": "string",
+      "description": "ID do cliente"
+    },
+    "clientName": {
+      "type": "string",
+      "description": "Nome fantasia do cliente"
+    },
+    "clientAddress": {
+      "type": "string",
+      "description": "Endere\u00e7o do cliente"
+    },
+    "clientLatitude": {
+      "type": "number"
+    },
+    "clientLongitude": {
+      "type": "number"
+    },
+    "clientGpsRequired": {
+      "type": "boolean",
+      "default": true
+    },
+    "clientRevendaId": {
+      "type": "string",
+      "description": "ID da revenda do cliente (para buscar gpsToleranceRadius)"
+    },
+    "scheduledDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Data agendada para a visita/avalia\u00e7\u00e3o"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Agendado",
+        "Em Andamento",
+        "Conclu\u00eddo",
+        "Cancelado"
+      ],
+      "default": "Agendado",
+      "description": "Status da visita na agenda"
+    },
+    "evaluationId": {
+      "type": "string",
+      "description": "ID da avalia\u00e7\u00e3o realizada (se houver)"
+    }
+  },
+  "required": [
+    "promoterId",
+    "clientId",
+    "scheduledDate"
+  ]
+}

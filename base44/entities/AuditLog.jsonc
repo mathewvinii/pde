@@ -1,0 +1,113 @@
+{
+  "name": "AuditLog",
+  "type": "object",
+  "properties": {
+    "userId": {
+      "type": "string",
+      "description": "ID do usu\u00e1rio que realizou a a\u00e7\u00e3o"
+    },
+    "userName": {
+      "type": "string",
+      "description": "Nome do usu\u00e1rio que realizou a a\u00e7\u00e3o"
+    },
+    "userEmail": {
+      "type": "string",
+      "description": "Email do usu\u00e1rio que realizou a a\u00e7\u00e3o"
+    },
+    "userRole": {
+      "type": "string",
+      "description": "Tipo/Role do usu\u00e1rio no momento da a\u00e7\u00e3o"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "CREATE",
+        "UPDATE",
+        "DELETE",
+        "LOGIN",
+        "LOGOUT",
+        "EXPORT",
+        "APPROVE",
+        "REJECT",
+        "PERMISSION_CHANGE",
+        "INVITE_USER",
+        "DEACTIVATE_USER",
+        "SYNC"
+      ],
+      "description": "Tipo de a\u00e7\u00e3o realizada"
+    },
+    "entityName": {
+      "type": "string",
+      "description": "Nome da entidade que foi afetada (ex: CustomForm, Evaluation, User)"
+    },
+    "entityId": {
+      "type": "string",
+      "description": "ID do registro que foi afetado"
+    },
+    "entityTitle": {
+      "type": "string",
+      "description": "T\u00edtulo ou nome do registro afetado para f\u00e1cil identifica\u00e7\u00e3o"
+    },
+    "module": {
+      "type": "string",
+      "description": "M\u00f3dulo/\u00c1rea do sistema onde a a\u00e7\u00e3o ocorreu"
+    },
+    "details": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Detalhes da a\u00e7\u00e3o (dados antes/depois, campos alterados)"
+    },
+    "ipAddress": {
+      "type": "string",
+      "description": "Endere\u00e7o IP do usu\u00e1rio (quando dispon\u00edvel)"
+    },
+    "userAgent": {
+      "type": "string",
+      "description": "Navegador/dispositivo do usu\u00e1rio"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warning",
+        "critical"
+      ],
+      "default": "info",
+      "description": "Severidade da a\u00e7\u00e3o para destaque"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e hora exatas da a\u00e7\u00e3o"
+    }
+  },
+  "required": [
+    "userId",
+    "userName",
+    "action",
+    "entityName",
+    "timestamp"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

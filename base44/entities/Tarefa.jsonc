@@ -1,0 +1,191 @@
+{
+  "name": "Tarefa",
+  "type": "object",
+  "properties": {
+    "titulo": {
+      "type": "string",
+      "description": "T\u00edtulo da tarefa"
+    },
+    "descricao": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o detalhada da tarefa"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "follow_up",
+        "correcao",
+        "oportunidade",
+        "geral"
+      ],
+      "default": "geral",
+      "description": "Tipo da tarefa"
+    },
+    "prioridade": {
+      "type": "string",
+      "enum": [
+        "baixa",
+        "media",
+        "alta",
+        "urgente"
+      ],
+      "default": "media",
+      "description": "Prioridade da tarefa"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "em_andamento",
+        "concluida",
+        "cancelada"
+      ],
+      "default": "pendente",
+      "description": "Status atual da tarefa"
+    },
+    "dataVencimento": {
+      "type": "string",
+      "format": "date",
+      "description": "Data limite para conclus\u00e3o"
+    },
+    "dataConclusao": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data em que a tarefa foi conclu\u00edda"
+    },
+    "responsavelId": {
+      "type": "string",
+      "description": "ID do usu\u00e1rio respons\u00e1vel pela tarefa"
+    },
+    "responsavelNome": {
+      "type": "string",
+      "description": "Nome do respons\u00e1vel (denormalizado)"
+    },
+    "responsavelEmail": {
+      "type": "string",
+      "description": "Email do respons\u00e1vel"
+    },
+    "criadorId": {
+      "type": "string",
+      "description": "ID do usu\u00e1rio que criou a tarefa"
+    },
+    "criadorNome": {
+      "type": "string",
+      "description": "Nome do criador"
+    },
+    "avaliacaoId": {
+      "type": "string",
+      "description": "ID da avalia\u00e7\u00e3o que originou a tarefa (se aplic\u00e1vel)"
+    },
+    "avaliacaoClienteNome": {
+      "type": "string",
+      "description": "Nome do cliente da avalia\u00e7\u00e3o"
+    },
+    "avaliacaoScore": {
+      "type": "number",
+      "description": "Pontua\u00e7\u00e3o da avalia\u00e7\u00e3o que originou a tarefa"
+    },
+    "revendaId": {
+      "type": "string",
+      "description": "ID da revenda relacionada"
+    },
+    "revendaNome": {
+      "type": "string",
+      "description": "Nome da revenda"
+    },
+    "clienteId": {
+      "type": "string",
+      "description": "ID do cliente/PDV relacionado"
+    },
+    "clienteNome": {
+      "type": "string",
+      "description": "Nome do cliente/PDV"
+    },
+    "observacoes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es adicionais"
+    },
+    "notificacaoEnviada": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se a notifica\u00e7\u00e3o foi enviada ao respons\u00e1vel"
+    },
+    "lembreteEnviado": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se o lembrete de vencimento foi enviado"
+    }
+  },
+  "required": [
+    "titulo",
+    "responsavelId",
+    "responsavelNome",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.criadorId": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.responsavelId": "{{user.id}}"
+        },
+        {
+          "data.criadorId": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.revendaId": {
+            "$in": "{{user.revendaIds}}"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.responsavelId": "{{user.id}}"
+        },
+        {
+          "data.criadorId": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.revendaId": {
+            "$in": "{{user.revendaIds}}"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.criadorId": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

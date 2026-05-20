@@ -1,0 +1,147 @@
+{
+  "name": "CustomForm",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Nome do formul\u00e1rio"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o do formul\u00e1rio (opcional)"
+    },
+    "state": {
+      "type": "string",
+      "description": "Estado (UF) ao qual o formul\u00e1rio se aplica (opcional, pode ser 'Todos')"
+    },
+    "resaleIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs das Revendas vinculadas a este formul\u00e1rio. Se vazio, aplica-se a todas."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativo",
+        "inativo"
+      ],
+      "default": "ativo",
+      "description": "Status do formul\u00e1rio"
+    },
+    "isPromoterActivity": {
+      "type": "boolean",
+      "default": false,
+      "description": "Quando true, este formul\u00e1rio aparece automaticamente para o promotor ap\u00f3s concluir a avalia\u00e7\u00e3o de Trade/Execu\u00e7\u00e3o de um cliente. Exclusivo para o fluxo do promotor."
+    },
+    "maxScore": {
+      "type": "number",
+      "description": "Pontua\u00e7\u00e3o m\u00e1xima total do formul\u00e1rio",
+      "default": 0
+    },
+    "ordem": {
+      "type": "number",
+      "description": "Ordem de exibi\u00e7\u00e3o do formul\u00e1rio na p\u00e1gina Rotas Diversas",
+      "default": 0
+    },
+    "questions": {
+      "type": "array",
+      "description": "Lista de perguntas do formul\u00e1rio",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID \u00fanico da pergunta"
+          },
+          "text": {
+            "type": "string",
+            "description": "Texto da pergunta"
+          },
+          "type": {
+            "type": "string",
+            "description": "Tipo da pergunta"
+          },
+          "options": {
+            "type": "array",
+            "description": "Op\u00e7\u00f5es para perguntas. Para checklist_pontuacao, s\u00e3o objetos JSON serializados com text, score, includeInScore e conditionalField.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "required": {
+            "type": "boolean",
+            "default": false,
+            "description": "Indica se a pergunta \u00e9 obrigat\u00f3ria"
+          },
+          "order": {
+            "type": "number",
+            "description": "Ordem da pergunta no formul\u00e1rio"
+          },
+          "conditionalRules": {
+            "type": "array",
+            "description": "Regras condicionais para esta pergunta",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dependsOnQuestionId": {
+                  "type": "string",
+                  "description": "ID da pergunta da qual esta pergunta depende"
+                },
+                "condition": {
+                  "type": "string",
+                  "enum": [
+                    "equals",
+                    "contains",
+                    "not_equals",
+                    "not_empty",
+                    "empty"
+                  ],
+                  "description": "Tipo de condi\u00e7\u00e3o a ser verificada"
+                },
+                "expectedValue": {
+                  "type": "string",
+                  "description": "Valor esperado para a condi\u00e7\u00e3o"
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "show",
+                    "hide",
+                    "make_required",
+                    "make_optional"
+                  ],
+                  "description": "A\u00e7\u00e3o a ser executada quando a condi\u00e7\u00e3o for atendida"
+                }
+              },
+              "required": [
+                "dependsOnQuestionId",
+                "condition",
+                "action"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "type",
+          "order"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "lastUpdate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data da \u00faltima atualiza\u00e7\u00e3o"
+    }
+  },
+  "required": [
+    "title",
+    "status"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,150 @@
+{
+  "name": "Revenda",
+  "type": "object",
+  "description": "\ud83c\udfe2 CAMADA DE PERMISS\u00d5ES \u2014 ESCOPO ORGANIZACIONAL (N\u00edvel 3 de 3). Representa uma unidade distribuidora/revenda do sistema. Define o escopo organizacional dos usu\u00e1rios e clientes vinculados. O campo 'permissoes_modulos' est\u00e1 definido no schema mas N\u00c3O est\u00e1 implementado na fun\u00e7\u00e3o hasPermission do Layout (roadmap futuro). O controle de acesso ativo via Revenda \u00e9 o bloqueio financeiro (financialStatus='Bloqueado'), que suspende acesso de todos os usu\u00e1rios da revenda.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome oficial da Revenda. Exibido em avalia\u00e7\u00f5es, dashboards e relat\u00f3rios."
+    },
+    "code": {
+      "type": "string",
+      "description": "C\u00f3digo \u00fanico da Revenda. Usado como identificador em importa\u00e7\u00f5es e integra\u00e7\u00f5es. Deve ser \u00fanico no sistema."
+    },
+    "state": {
+      "type": "string",
+      "description": "Estado (UF) de localiza\u00e7\u00e3o da Revenda. Usado para filtragem regional em dashboards."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativa",
+        "inativa"
+      ],
+      "default": "ativa",
+      "description": "Status operacional da Revenda. Revendas inativas n\u00e3o aparecem em seletores mas s\u00e3o preservadas para hist\u00f3rico."
+    },
+    "gpsRequired": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se true, avalia\u00e7\u00f5es de clientes vinculados a esta revenda exigem valida\u00e7\u00e3o de GPS. Configurado por revenda para permitir flexibilidade operacional regional."
+    },
+    "gpsToleranceRadius": {
+      "type": "number",
+      "default": 100,
+      "description": "Raio de toler\u00e2ncia em metros para valida\u00e7\u00e3o de GPS. Avalia\u00e7\u00f5es dentro deste raio do cliente s\u00e3o aceitas. Padr\u00e3o: 100m."
+    },
+    "observations": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es operacionais adicionais sobre a revenda. Vis\u00edvel na gest\u00e3o de revendas."
+    },
+    "financialContactName": {
+      "type": "string",
+      "description": "Nome do respons\u00e1vel financeiro da Revenda. Usado para comunica\u00e7\u00f5es de cobran\u00e7a."
+    },
+    "financialContactEmail": {
+      "type": "string",
+      "description": "Email do respons\u00e1vel financeiro da Revenda."
+    },
+    "financialContactWhatsApp": {
+      "type": "string",
+      "description": "WhatsApp do respons\u00e1vel financeiro (formato internacional, ex: +55119XXXXXXXX)."
+    },
+    "financialStatus": {
+      "type": "string",
+      "enum": [
+        "Em dia",
+        "Pendente",
+        "Bloqueado"
+      ],
+      "default": "Pendente",
+      "description": "\u26a0\ufe0f CONTROLE DE ACESSO ATIVO \u2014 Status financeiro da Revenda. 'Bloqueado' suspende o acesso de TODOS os usu\u00e1rios vinculados a esta revenda via verifica\u00e7\u00e3o no Layout. Este \u00e9 o \u00fanico controle de acesso por Revenda atualmente implementado no sistema."
+    },
+    "licenseValuePerUser": {
+      "type": "number",
+      "default": 50,
+      "description": "Valor de licen\u00e7a mensal por usu\u00e1rio ativo para esta revenda. Usado na gest\u00e3o financeira e gera\u00e7\u00e3o de cobran\u00e7as."
+    },
+    "lastPaymentMonthReference": {
+      "type": "string",
+      "description": "M\u00eas de refer\u00eancia do \u00faltimo pagamento confirmado (formato YYYY-MM, ex: 2024-07)."
+    },
+    "administrativeNotes": {
+      "type": "string",
+      "description": "Notas administrativas internas. Vis\u00edvel apenas na gest\u00e3o financeira pelo admin."
+    },
+    "permissoes_modulos": {
+      "type": "object",
+      "description": "\ud83d\udea7 ROADMAP FUTURO (n\u00e3o implementado) \u2014 Campo reservado para controle de habilita\u00e7\u00e3o de m\u00f3dulos por revenda. Estrutura definida no schema mas a fun\u00e7\u00e3o hasPermission do Layout ainda n\u00e3o consulta este campo. Quando implementado, adicionar\u00e1 uma 4\u00aa camada ao sistema de permiss\u00f5es: (1) admin, (2) User.permissoes, (3) TipoUsuario.permissoes, (4) Revenda.permissoes_modulos.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "visualizar": {
+            "type": "boolean",
+            "default": false
+          },
+          "criar": {
+            "type": "boolean",
+            "default": false
+          },
+          "editar": {
+            "type": "boolean",
+            "default": false
+          },
+          "excluir": {
+            "type": "boolean",
+            "default": false
+          },
+          "executar": {
+            "type": "boolean",
+            "default": false
+          },
+          "aprovar": {
+            "type": "boolean",
+            "default": false
+          },
+          "exportar": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "name",
+    "state",
+    "code"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "id": {
+            "$in": "{{user.data.revendaIds}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

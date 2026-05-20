@@ -1,0 +1,72 @@
+{
+  "name": "AgentConfig",
+  "type": "object",
+  "properties": {
+    "agentName": {
+      "type": "string",
+      "description": "Nome do agente"
+    },
+    "systemInstructions": {
+      "type": "string",
+      "description": "Instruções gerais e identidade do agente"
+    },
+    "knowledgeBase": {
+      "type": "string",
+      "description": "Base de conhecimento principal - regras, processos, padrões da FDS"
+    },
+    "stateKnowledge": {
+      "type": "array",
+      "description": "Base de conhecimento regional por estado",
+      "items": {
+        "type": "object",
+        "properties": {
+          "state": { "type": "string", "description": "Sigla do estado (ex: BA, SP)" },
+          "knowledgeBase": { "type": "string", "description": "Regras e critérios da FDS para este estado" }
+        }
+      }
+    },
+    "pillarPresenca": {
+      "type": "string",
+      "description": "Conhecimento específico do Pilar Presença"
+    },
+    "pillarPosicionamento": {
+      "type": "string",
+      "description": "Conhecimento específico do Pilar Posicionamento"
+    },
+    "pillarVisibilidade": {
+      "type": "string",
+      "description": "Conhecimento específico do Pilar Visibilidade"
+    },
+    "pillarPreco": {
+      "type": "string",
+      "description": "Conhecimento específico do Pilar Preço"
+    },
+    "attachedFiles": {
+      "type": "array",
+      "description": "Arquivos anexados para treinamento (PDFs, imagens, documentos)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "url": { "type": "string" },
+          "type": { "type": "string" },
+          "uploadedAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "additionalContext": {
+      "type": "string",
+      "description": "Contexto adicional, scripts de atendimento, benchmarks"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se o agente está ativo"
+    },
+    "lastUpdatedBy": {
+      "type": "string",
+      "description": "Usuário que fez a última atualização"
+    }
+  },
+  "required": ["agentName"]
+}

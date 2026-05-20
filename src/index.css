@@ -1,0 +1,407 @@
+/* ─── Import order: @import MUST be first ────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens — Enterprise BI Premium ─────────────────────── */
+@layer base {
+  :root {
+    /* ── Surfaces ── */
+    --background:   220 20% 96%;   /* #F5F7FA */
+    --foreground:   220 26% 9%;    /* #111827 */
+
+    /* ── Card ── */
+    --card:         0 0% 100%;
+    --card-foreground: 220 26% 9%;
+
+    /* ── Popover ── */
+    --popover:      0 0% 100%;
+    --popover-foreground: 220 26% 9%;
+
+    /* ── Primary — Azul elétrico enterprise ── */
+    --primary:      217 91% 60%;   /* #2563EB */
+    --primary-foreground: 0 0% 100%;
+
+    /* ── Secondary / Muted ── */
+    --secondary:    220 14% 95%;
+    --secondary-foreground: 220 20% 30%;
+    --muted:        220 14% 93%;
+    --muted-foreground: 220 9% 46%;   /* #6B7280 */
+
+    /* ── Accent — azul claro ── */
+    --accent:       217 100% 97%;
+    --accent-foreground: 217 91% 45%;
+
+    /* ── Destructive ── */
+    --destructive:  0 84% 60%;     /* #EF4444 */
+    --destructive-foreground: 0 0% 100%;
+
+    /* ── Borders / Inputs ── */
+    --border:       220 13% 89%;   /* #E5E7EB */
+    --input:        220 13% 91%;
+    --ring:         217 91% 60%;
+
+    /* ── Charts ── */
+    --chart-1:      217 91% 60%;   /* azul elétrico */
+    --chart-2:      160 84% 39%;   /* verde */
+    --chart-3:      38 92% 50%;    /* laranja */
+    --chart-4:      262 83% 58%;   /* roxo IA */
+    --chart-5:      0 84% 60%;     /* vermelho */
+
+    /* ── Radius ── */
+    --radius: 0.5rem;
+
+    /* ── Sidebar — azul profundo premium ── */
+    --sidebar-background: 222 47% 11%;   /* #0B1F4D */
+    --sidebar-foreground: 215 20% 65%;
+    --sidebar-primary:    217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent:     222 40% 16%;
+    --sidebar-accent-foreground: 215 20% 85%;
+    --sidebar-border:     222 35% 18%;
+    --sidebar-ring:       217 91% 60%;
+  }
+
+  .dark {
+    --background:   222 47% 7%;
+    --foreground:   220 14% 93%;
+    --card:         222 40% 10%;
+    --card-foreground: 220 14% 91%;
+    --popover:      222 40% 10%;
+    --popover-foreground: 220 14% 91%;
+    --primary:      217 91% 65%;
+    --primary-foreground: 222 47% 7%;
+    --secondary:    222 35% 16%;
+    --secondary-foreground: 220 14% 80%;
+    --muted:        222 35% 14%;
+    --muted-foreground: 220 9% 50%;
+    --accent:       217 60% 18%;
+    --accent-foreground: 217 91% 72%;
+    --destructive:  0 72% 42%;
+    --destructive-foreground: 0 0% 98%;
+    --border:       222 30% 18%;
+    --input:        222 30% 18%;
+    --ring:         217 91% 65%;
+    --sidebar-background: 222 50% 6%;
+    --sidebar-foreground: 215 16% 58%;
+    --sidebar-primary:    217 91% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent:     222 40% 12%;
+    --sidebar-accent-foreground: 215 16% 75%;
+    --sidebar-border:     222 35% 14%;
+    --sidebar-ring:       217 91% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* ─── Scrollbar refinado ─────────────────────────────────────────── */
+@layer utilities {
+  .text-xxs {
+    font-size: 0.65rem;
+    line-height: 0.85rem;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(148,163,184,0.3);
+    border-radius: 20px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(100,116,139,0.5);
+  }
+}
+
+/* ─── Animations ─────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Toasts Enterprise BI ───────────────────────────────────────── */
+[data-sonner-toaster] { z-index: 99999 !important; }
+
+[data-sonner-toast] {
+  background: #ffffff !important;
+  border: 1px solid #E5E7EB !important;
+  box-shadow: 0 4px 24px -4px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.05) !important;
+  border-radius: 10px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13px !important;
+  opacity: 1 !important;
+}
+[data-sonner-toast][data-type="success"] { background: #f0fdf4 !important; border-color: #bbf7d0 !important; }
+[data-sonner-toast][data-type="error"]   { background: #fef2f2 !important; border-color: #fecaca !important; }
+[data-sonner-toast][data-type="warning"] { background: #fffbeb !important; border-color: #fde68a !important; }
+[data-sonner-toast][data-type="info"]    { background: #eff6ff !important; border-color: #bfdbfe !important; }
+
+@media (max-width: 640px) {
+  [data-sonner-toaster] {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+  }
+}
+
+/* ─── Mobile Optimizations ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  body { padding-bottom: env(safe-area-inset-bottom, 0); }
+  .min-h-screen { background-color: #F5F7FA; }
+  main { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0)); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ENTERPRISE BI PREMIUM — GLOBAL DESIGN SYSTEM
+   Primary: #2563EB  |  Canvas: #F5F7FA  |  Border: #E5E7EB
+   Text: #111827  |  Muted: #6B7280  |  Sidebar: #0B1F4D
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── KPI Cards semânticos ── */
+.kpi-success { background-color: #f0fdf4; border-color: #d1fae5; }
+.kpi-warning { background-color: #fefce8; border-color: #fef08a; }
+.kpi-danger  { background-color: #fff1f2; border-color: #fecdd3; }
+.kpi-info    { background-color: #eff6ff; border-color: #bfdbfe; }
+.kpi-neutral { background-color: #f9fafb; border-color: #E5E7EB; }
+.kpi-success .kpi-value { color: #059669; }
+.kpi-warning .kpi-value { color: #d97706; }
+.kpi-danger  .kpi-value { color: #dc2626; }
+.kpi-info    .kpi-value { color: #2563EB; }
+.kpi-neutral .kpi-value { color: #111827; }
+
+/* ── Tipografia enterprise BI ── */
+.page-title {
+  font-size: 1.375rem; font-weight: 700; color: #111827;
+  letter-spacing: -0.025em; line-height: 1.25;
+}
+.section-title {
+  font-size: 0.9375rem; font-weight: 600; color: #1f2937;
+  letter-spacing: -0.01em;
+}
+.widget-title {
+  font-size: 0.8125rem; font-weight: 600; color: #374151;
+  letter-spacing: -0.005em;
+}
+.data-label {
+  font-size: 0.6875rem; font-weight: 600; color: #6B7280;
+  text-transform: uppercase; letter-spacing: 0.07em;
+}
+.card-subtitle { font-size: 0.75rem; font-weight: 500; color: #6B7280; }
+
+/* ── Acessibilidade WCAG AA ── */
+.text-secondary { color: #4B5563; }
+.text-caption   { color: #6B7280; }
+.text-meta      { color: #9CA3AF; }
+
+/* ── Card enterprise BI premium ── */
+.card-enterprise {
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.card-enterprise:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04);
+  border-color: #D1D5DB;
+}
+
+/* ── Badge enterprise ── */
+.badge-enterprise {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ── Botão primário enterprise BI ── */
+.btn-primary-enterprise {
+  background: #2563EB;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(37,99,235,0.3);
+}
+.btn-primary-enterprise:hover  { background: #1d4ed8; box-shadow: 0 2px 8px rgba(37,99,235,0.35); }
+.btn-primary-enterprise:active { transform: scale(0.98); }
+
+/* ── Botão outline enterprise ── */
+.btn-outline-enterprise {
+  background: #ffffff;
+  color: #374151;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 7px 15px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.btn-outline-enterprise:hover { background: #F9FAFB; border-color: #D1D5DB; }
+
+/* ── Header de página ── */
+.page-header-enterprise {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+/* ── Divisor suave ── */
+.divider-soft { height: 1px; background: #F3F4F6; }
+
+/* ── Tabela enterprise BI ── */
+.table-enterprise th {
+  font-size: 0.6875rem; font-weight: 600; color: #6B7280;
+  text-transform: uppercase; letter-spacing: 0.07em;
+  padding: 10px 16px; background: #F9FAFB;
+  border-bottom: 1px solid #E5E7EB;
+}
+.table-enterprise td {
+  padding: 11px 16px; font-size: 0.8125rem; color: #111827;
+  border-bottom: 1px solid #F3F4F6;
+}
+.table-enterprise tr:hover td { background: #F9FAFB; }
+
+/* ── Input enterprise BI ── */
+.input-enterprise {
+  height: 36px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0 12px;
+  font-size: 0.8125rem;
+  color: #111827;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+.input-enterprise:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+}
+
+/* ── Stat values ── */
+.stat-value-xl {
+  font-size: 2.25rem; font-weight: 800; color: #111827;
+  letter-spacing: -0.04em; line-height: 1;
+}
+.stat-value-lg {
+  font-size: 1.625rem; font-weight: 700; color: #1f2937;
+  letter-spacing: -0.035em; line-height: 1;
+}
+
+/* ── Sidebar item ativo ── */
+.nav-item-active-indicator {
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 20px; border-radius: 0 3px 3px 0;
+  background: #2563EB;
+}
+
+/* ── IA / Insights — roxo semântico (intencional) ── */
+.ai-card {
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  border: 1px solid #c4b5fd;
+  border-radius: 12px;
+}
+.ai-badge {
+  background: #8B5CF6;
+  color: #ffffff;
+  font-size: 0.6875rem; font-weight: 700;
+  padding: 2px 8px; border-radius: 20px;
+  letter-spacing: 0.03em;
+}
+
+/* ── Status badges semânticos ── */
+.status-approved { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+.status-pending  { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.status-rejected { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.status-sent     { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+
+/* ── Pillar colors (FDS — semantics mantidos) ── */
+.pillar-presenca       { color: #2563EB; background: #eff6ff; border-color: #bfdbfe; }
+.pillar-posicionamento { color: #7c3aed; background: #f5f3ff; border-color: #ddd6fe; }
+.pillar-visibilidade   { color: #059669; background: #ecfdf5; border-color: #a7f3d0; }
+.pillar-preco          { color: #d97706; background: #fffbeb; border-color: #fde68a; }
+
+/* ── Skeleton loading enterprise ── */
+.skeleton-enterprise {
+  background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+/* ── Hover card enterprise ── */
+.hover-card-enterprise { transition: all 0.15s ease; }
+.hover-card-enterprise:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.09), 0 2px 6px rgba(0,0,0,0.04);
+}
+
+/* ── Focus ring enterprise ── */
+.focus-enterprise:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Icon wrapper enterprise ── */
+.icon-wrap-enterprise {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: #EFF6FF; flex-shrink: 0;
+}
+.icon-wrap-enterprise svg { color: #2563EB; width: 16px; height: 16px; }
+
+/* ── Page container ── */
+.page-container-enterprise {
+  padding: 1.25rem 1.5rem;
+  min-height: 100vh;
+  background: #F5F7FA;
+}
+
+/* ── Mobile enterprise ── */
+@media (max-width: 768px) {
+  .card-enterprise { border-radius: 12px; }
+  .page-title      { font-size: 1.1875rem; }
+  .stat-value-xl   { font-size: 1.75rem; }
+  .page-container-enterprise { padding: 1rem; }
+}

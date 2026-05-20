@@ -1,0 +1,24 @@
+{
+  "name": "PDE Trade Vision",
+  "short_name": "PDE Trade Vision",
+  "description": "Plataforma de Execução Trade — Fotografia de Sucesso, avaliações em campo e inteligência de mercado.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1a5c38",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://media.base44.com/images/public/6827a4a30296ae9c0a68c4c0/24b7a205d_901694_PDE_Trade_Vision_Logo_HQ.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://media.base44.com/images/public/6827a4a30296ae9c0a68c4c0/24b7a205d_901694_PDE_Trade_Vision_Logo_HQ.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

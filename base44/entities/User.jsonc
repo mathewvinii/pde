@@ -1,0 +1,88 @@
+{
+  "name": "User",
+  "type": "object",
+  "description": "\ud83d\udc64 CAMADA DE PERMISS\u00d5ES \u2014 EXCE\u00c7\u00d5ES INDIVIDUAIS (N\u00edvel 1 de 3). Representa um usu\u00e1rio do sistema. As permiss\u00f5es definidas aqui sobrescrevem as do TipoUsuario para este usu\u00e1rio espec\u00edfico. Hierarquia de acesso: (1) role='admin' \u2192 acesso total; (2) User.permissoes \u2192 exce\u00e7\u00f5es individuais; (3) TipoUsuario.permissoes \u2192 perfil base; (4) fallback \u2192 libera se n\u00e3o definido. Campos built-in (id, email, full_name) s\u00e3o gerenciados pela plataforma.",
+  "properties": {
+    "apelido": {
+      "type": "string",
+      "description": "Apelido/nome de exibi\u00e7\u00e3o personalizado. Quando preenchido, substitui o nome completo em filtros, dashboards, rankings e relat\u00f3rios. Priorizado sobre full_name em toda a interface."
+    },
+    "tipo_usuario": {
+      "type": "string",
+      "description": "Nome do perfil do usu\u00e1rio (refer\u00eancia ao campo 'nome' de TipoUsuario). Define o template base de permiss\u00f5es e a configura\u00e7\u00e3o mobile. Exemplos: Promotor, Supervisor, Gerente, Administrador."
+    },
+    "cargo": {
+      "type": "string",
+      "description": "Cargo descritivo do usu\u00e1rio (ex: Gerente de Vendas, Coordenador Trade). Exibido em avalia\u00e7\u00f5es e relat\u00f3rios como metadado contextual."
+    },
+    "telefone": {
+      "type": "string",
+      "description": "N\u00famero de telefone do usu\u00e1rio. Opcional, usado para contato interno."
+    },
+    "revendaId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ID da revenda principal do usu\u00e1rio. Campo legado mantido para compatibilidade. Preferir revendaIds para m\u00faltiplas revendas."
+    },
+    "revendaIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "\ud83d\udd11 V\u00cdNCULO ORGANIZACIONAL \u2014 Lista de IDs das Revendas \u00e0s quais o usu\u00e1rio tem acesso. Usado para filtrar dados por escopo organizacional. O bloqueio financeiro \u00e9 verificado contra as revendas desta lista."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "pending_invitation"
+      ],
+      "default": "pending_invitation",
+      "description": "Status do usu\u00e1rio no sistema. 'pending_invitation' = convite enviado aguardando aceite. 'inactive' = acesso suspenso. 'active' = usu\u00e1rio operacional."
+    },
+    "permissoes": {
+      "type": "object",
+      "description": "\ud83d\udd10 EXCE\u00c7\u00d5ES INDIVIDUAIS DE PERMISS\u00c3O (N\u00edvel 1) \u2014 Sobrescreve as permiss\u00f5es do TipoUsuario para este usu\u00e1rio espec\u00edfico. Chave = nome da p\u00e1gina ou m\u00f3dulo. Valor = objeto com a\u00e7\u00f5es permitidas (true/false). Somente definir campos que diferem do perfil base. Se vazio, todas as permiss\u00f5es herdam do TipoUsuario.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "visualizar": {
+            "type": "boolean"
+          },
+          "criar": {
+            "type": "boolean"
+          },
+          "editar": {
+            "type": "boolean"
+          },
+          "excluir": {
+            "type": "boolean"
+          },
+          "executar": {
+            "type": "boolean"
+          },
+          "aprovar": {
+            "type": "boolean"
+          },
+          "exportar": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "lastLogin": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e hora do \u00faltimo login do usu\u00e1rio. Atualizado automaticamente pelo sistema."
+    },
+    "avatarUrl": {
+      "type": "string",
+      "format": "url",
+      "description": "URL da imagem de avatar do usu\u00e1rio. Exibida no perfil e na interface mobile."
+    }
+  },
+  "required": []
+}

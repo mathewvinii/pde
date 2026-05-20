@@ -1,0 +1,108 @@
+{
+  "name": "PrecoConcorrente",
+  "type": "object",
+  "properties": {
+    "produtoConcorrenteId": {
+      "type": "string",
+      "description": "ID do Produto do Concorrente observado"
+    },
+    "produtoConcorrenteNome": {
+      "type": "string",
+      "description": "Nome do produto (denormalizado)"
+    },
+    "concorrenteNome": {
+      "type": "string",
+      "description": "Nome do concorrente (denormalizado)"
+    },
+    "clienteId": {
+      "type": "string",
+      "description": "ID do Cliente (PDV) onde o pre\u00e7o foi observado"
+    },
+    "clienteNome": {
+      "type": "string",
+      "description": "Nome do cliente (denormalizado)"
+    },
+    "dataObservacao": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e hora da observa\u00e7\u00e3o"
+    },
+    "precoObservado": {
+      "type": "number",
+      "description": "Pre\u00e7o de venda final do produto"
+    },
+    "observadorId": {
+      "type": "string",
+      "description": "ID do usu\u00e1rio que fez a observa\u00e7\u00e3o"
+    },
+    "observadorNome": {
+      "type": "string",
+      "description": "Nome do usu\u00e1rio (denormalizado)"
+    },
+    "observacoes": {
+      "type": "string",
+      "description": "Campo de texto para notas adicionais"
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "foto_url": {
+      "type": "string",
+      "format": "url",
+      "description": "URL de uma foto do pre\u00e7o (opcional)"
+    }
+  },
+  "required": [
+    "produtoConcorrenteId",
+    "clienteId",
+    "dataObservacao",
+    "precoObservado",
+    "observadorId"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.observadorId": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.observadorId": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.observadorId": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

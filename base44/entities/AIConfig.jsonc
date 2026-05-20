@@ -1,0 +1,94 @@
+{
+  "name": "AIConfig",
+  "type": "object",
+  "properties": {
+    "configType": {
+      "type": "string",
+      "enum": [
+        "global",
+        "module"
+      ],
+      "default": "global",
+      "description": "Tipo de configura\u00e7\u00e3o"
+    },
+    "moduleName": {
+      "type": "string",
+      "enum": [
+        "proactive_insights",
+        "predictive",
+        "form_insights",
+        "task_suggester"
+      ],
+      "description": "Nome do m\u00f3dulo de IA"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se o m\u00f3dulo est\u00e1 habilitado"
+    },
+    "customPrompt": {
+      "type": "string",
+      "description": "Prompt customizado para o m\u00f3dulo"
+    },
+    "frequency": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "daily",
+        "weekly",
+        "monthly"
+      ],
+      "default": "manual",
+      "description": "Frequ\u00eancia de gera\u00e7\u00e3o autom\u00e1tica"
+    },
+    "lastAutoRun": {
+      "type": "string",
+      "format": "date-time",
+      "description": "\u00daltima execu\u00e7\u00e3o autom\u00e1tica"
+    },
+    "maxInsightsPerRun": {
+      "type": "number",
+      "default": 8,
+      "description": "M\u00e1ximo de insights por execu\u00e7\u00e3o"
+    },
+    "minDataPoints": {
+      "type": "number",
+      "default": 10,
+      "description": "M\u00ednimo de dados necess\u00e1rios para an\u00e1lise"
+    },
+    "notifyOnInsights": {
+      "type": "boolean",
+      "default": false,
+      "description": "Notificar administradores sobre novos insights"
+    },
+    "additionalInstructions": {
+      "type": "string",
+      "description": "Instru\u00e7\u00f5es adicionais para a IA"
+    }
+  },
+  "required": [
+    "configType"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

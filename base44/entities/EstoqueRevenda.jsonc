@@ -1,0 +1,73 @@
+{
+  "name": "EstoqueRevenda",
+  "type": "object",
+  "properties": {
+    "material_id": {
+      "type": "string",
+      "description": "ID do material (da entidade MaterialMerch)"
+    },
+    "revenda_id": {
+      "type": "string",
+      "description": "ID da revenda"
+    },
+    "estoque_atual": {
+      "type": "number",
+      "default": 0,
+      "description": "Saldo de estoque do material para esta revenda espec\u00edfica"
+    }
+  },
+  "required": [
+    "material_id",
+    "revenda_id",
+    "estoque_atual"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.revenda_id": {
+            "$in": "{{user.revendaIds}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.revenda_id": {
+            "$in": "{{user.revendaIds}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.revenda_id": {
+            "$in": "{{user.revendaIds}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Criteria",
+  "type": "object",
+  "description": "\u2699\ufe0f CAMADA OPERACIONAL \u2014 Define os itens execut\u00e1veis durante avalia\u00e7\u00f5es FDS em campo. Esta entidade representa a execu\u00e7\u00e3o operacional da Fotografia de Sucesso. N\u00c3O confundir com 'Criterio' (entidade administrativa de canais). Cada registro pertence a uma FotografiaSucesso espec\u00edfica e \u00e9 consumido diretamente pela l\u00f3gica de avalia\u00e7\u00e3o em campo (NovaAvaliacaoTrade). N\u00c3O usar para configura\u00e7\u00e3o administrativa de canais.",
+  "properties": {
+    "fotografiaSucessoId": {
+      "type": "string",
+      "description": "\ud83d\udd11 CHAVE DE V\u00cdNCULO OPERACIONAL \u2014 ID da Fotografia de Sucesso (programa FDS) \u00e0 qual este crit\u00e9rio pertence. Crit\u00e9rios s\u00e3o filtrados por este campo durante a execu\u00e7\u00e3o de avalia\u00e7\u00f5es. Sempre obrigat\u00f3rio. Nunca omitir."
+    },
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo do crit\u00e9rio execut\u00e1vel. Exibido ao avaliador durante a avalia\u00e7\u00e3o em campo."
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o orientativa do crit\u00e9rio. Auxilia o avaliador a entender o que deve ser verificado em campo."
+    },
+    "pillar": {
+      "type": "string",
+      "enum": [
+        "PRESEN\u00c7A",
+        "POSICIONAMENTO",
+        "VISIBILIDADE",
+        "PRE\u00c7O"
+      ],
+      "description": "Pilar estrat\u00e9gico ao qual este crit\u00e9rio operacional pertence. Usado para agrupamento visual e c\u00e1lculo de pontua\u00e7\u00e3o por pilar na avalia\u00e7\u00e3o."
+    },
+    "weight": {
+      "type": "number",
+      "description": "Peso relativo do crit\u00e9rio na pontua\u00e7\u00e3o total da avalia\u00e7\u00e3o FDS. Contribui proporcionalmente para o score final. Valor m\u00ednimo: 0.",
+      "minimum": 0
+    },
+    "imageRequired": {
+      "type": "boolean",
+      "description": "Indica se o avaliador deve obrigatoriamente registrar uma foto ao marcar este crit\u00e9rio como cumprido. Usado para valida\u00e7\u00e3o na tela de avalia\u00e7\u00e3o em campo."
+    },
+    "order": {
+      "type": "number",
+      "description": "Ordem de exibi\u00e7\u00e3o do crit\u00e9rio dentro do seu pilar na interface de avalia\u00e7\u00e3o. Crit\u00e9rios com menor valor s\u00e3o exibidos primeiro."
+    },
+    "linkedPresencaCriteriaId": {
+      "type": "string",
+      "description": "\ud83d\udd17 V\u00cdNCULO AUTOM\u00c1TICO PRE\u00c7O\u2192PRESEN\u00c7A \u2014 ID do crit\u00e9rio de PRESEN\u00c7A que originou automaticamente este crit\u00e9rio de PRE\u00c7O. Usado para rastrear a rela\u00e7\u00e3o entre presen\u00e7a de produto e coleta de pre\u00e7o correspondente. Aplic\u00e1vel apenas a crit\u00e9rios do pilar PRE\u00c7O."
+    },
+    "auditImageUrl": {
+      "type": "string",
+      "description": "URL da foto registrada durante auditoria visual posterior \u00e0 avalia\u00e7\u00e3o. Campo de p\u00f3s-processamento, n\u00e3o preenchido durante a avalia\u00e7\u00e3o em campo."
+    },
+    "auditStatus": {
+      "type": "string",
+      "enum": [
+        "aprovado",
+        "reprovado",
+        "em_analise"
+      ],
+      "description": "Status da auditoria visual realizada ap\u00f3s a avalia\u00e7\u00e3o. Preenchido por auditores internos, n\u00e3o pelo avaliador de campo."
+    },
+    "auditComment": {
+      "type": "string",
+      "description": "Coment\u00e1rio textual do auditor sobre a evid\u00eancia visual registrada. Campo de p\u00f3s-processamento interno."
+    }
+  },
+  "required": [
+    "fotografiaSucessoId",
+    "title",
+    "pillar",
+    "weight"
+  ]
+}

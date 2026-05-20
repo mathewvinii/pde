@@ -1,0 +1,130 @@
+{
+  "name": "AgentConfig",
+  "type": "object",
+  "properties": {
+    "agentName": {
+      "type": "string",
+      "description": "Nome do agente"
+    },
+    "systemInstructions": {
+      "type": "string",
+      "description": "Instru\u00e7\u00f5es gerais e identidade do agente"
+    },
+    "knowledgeBase": {
+      "type": "string",
+      "description": "Base de conhecimento principal - regras, processos, padr\u00f5es da FDS"
+    },
+    "pillarPresenca": {
+      "type": "string",
+      "description": "Conhecimento espec\u00edfico do Pilar Presen\u00e7a"
+    },
+    "pillarPosicionamento": {
+      "type": "string",
+      "description": "Conhecimento espec\u00edfico do Pilar Posicionamento"
+    },
+    "pillarVisibilidade": {
+      "type": "string",
+      "description": "Conhecimento espec\u00edfico do Pilar Visibilidade"
+    },
+    "pillarPreco": {
+      "type": "string",
+      "description": "Conhecimento espec\u00edfico do Pilar Pre\u00e7o"
+    },
+    "auditInstructions": {
+      "type": "string",
+      "description": "Instru\u00e7\u00f5es espec\u00edficas para auditoria de avalia\u00e7\u00f5es Trade. Define crit\u00e9rios de aprova\u00e7\u00e3o/reprova\u00e7\u00e3o para a IA auditora."
+    },
+    "auditReferenceImages": {
+      "type": "array",
+      "description": "Imagens de refer\u00eancia para auditoria por pilar. A IA usa essas imagens como padr\u00e3o visual para compara\u00e7\u00e3o.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "pillar": {
+            "type": "string",
+            "enum": [
+              "PRESEN\u00c7A",
+              "POSICIONAMENTO",
+              "VISIBILIDADE",
+              "PRE\u00c7O"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "description": "Descri\u00e7\u00e3o do que a imagem exemplifica"
+          },
+          "url": {
+            "type": "string"
+          },
+          "isPositiveExample": {
+            "type": "boolean",
+            "description": "true = exemplo correto, false = exemplo incorreto/negativo"
+          },
+          "uploadedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "attachedFiles": {
+      "type": "array",
+      "description": "Arquivos anexados para treinamento (PDFs, imagens, documentos)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "uploadedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "stateKnowledge": {
+      "type": "array",
+      "description": "Base de conhecimento por estado",
+      "items": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "knowledgeBase": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "additionalContext": {
+      "type": "string",
+      "description": "Contexto adicional, scripts de atendimento, benchmarks"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true,
+      "description": "Se o agente est\u00e1 ativo"
+    },
+    "lastUpdatedBy": {
+      "type": "string",
+      "description": "Usu\u00e1rio que fez a \u00faltima atualiza\u00e7\u00e3o"
+    }
+  },
+  "required": [
+    "agentName"
+  ]
+}

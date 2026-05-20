@@ -1,0 +1,144 @@
+{
+  "name": "SolicitacaoMaterial",
+  "type": "object",
+  "properties": {
+    "solicitante_id": {
+      "type": "string",
+      "description": "ID do usu\u00e1rio (Vendedor) que criou a solicita\u00e7\u00e3o"
+    },
+    "solicitante_nome": {
+      "type": "string",
+      "description": "Nome do usu\u00e1rio (Vendedor) que criou a solicita\u00e7\u00e3o"
+    },
+    "data_solicitacao": {
+      "type": "string",
+      "format": "date",
+      "description": "Data da cria\u00e7\u00e3o da solicita\u00e7\u00e3o"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Aguardando Aprova\u00e7\u00e3o",
+        "Negado",
+        "Revisar",
+        "Aprovado",
+        "Entregue"
+      ],
+      "default": "Aguardando Aprova\u00e7\u00e3o",
+      "description": "Status atual da solicita\u00e7\u00e3o"
+    },
+    "observacoes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es do solicitante"
+    },
+    "ponto_venda_id": {
+      "type": "string",
+      "description": "ID do Ponto de Venda para o qual o material foi solicitado"
+    },
+    "ponto_venda_nome": {
+      "type": "string",
+      "description": "Nome do Ponto de Venda"
+    },
+    "revenda_id": {
+      "type": "string",
+      "description": "ID da revenda para a qual a solicita\u00e7\u00e3o foi feita"
+    },
+    "gerente_aprovador_id": {
+      "type": "string",
+      "description": "ID do Gerente que aprovou/negou"
+    },
+    "trade_aprovador_id": {
+      "type": "string",
+      "description": "ID do Trade Marketing que aprovou/negou"
+    },
+    "promotor_responsavel_id": {
+      "type": "string",
+      "description": "ID do Promotor respons\u00e1vel pela entrega"
+    },
+    "data_aprovacao": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data_entrega": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "solicitante_id",
+    "data_solicitacao",
+    "ponto_venda_id"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.solicitante_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.solicitante_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.revenda_id": {
+            "$in": "{{user.revendaIds}}"
+          }
+        },
+        {
+          "data.gerente_aprovador_id": "{{user.id}}"
+        },
+        {
+          "data.promotor_responsavel_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.solicitante_id": "{{user.id}}",
+          "data.status": {
+            "$in": [
+              "Aguardando Aprova\u00e7\u00e3o",
+              "Revisar"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.gerente_aprovador_id": "{{user.id}}",
+          "data.status": "Aprovado"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.solicitante_id": "{{user.id}}",
+          "data.status": "Aguardando Aprova\u00e7\u00e3o"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

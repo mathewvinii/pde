@@ -1,0 +1,109 @@
+{
+  "name": "InsightReport",
+  "type": "object",
+  "properties": {
+    "formId": {
+      "type": "string",
+      "description": "ID do formul\u00e1rio analisado"
+    },
+    "formTitle": {
+      "type": "string",
+      "description": "T\u00edtulo do formul\u00e1rio analisado"
+    },
+    "analysisType": {
+      "type": "string",
+      "enum": [
+        "Vendedor",
+        "Avaliador"
+      ],
+      "description": "O tipo de sujeito que foi analisado"
+    },
+    "analysisSubjectName": {
+      "type": "string",
+      "description": "Nome do Vendedor ou Avaliador analisado"
+    },
+    "period": {
+      "type": "string",
+      "description": "Per\u00edodo da an\u00e1lise no formato YYYY-MM"
+    },
+    "opportunities": {
+      "type": "string",
+      "description": "Texto com as oportunidades de melhoria gerado pela IA"
+    },
+    "strengths": {
+      "type": "string",
+      "description": "Texto com os pontos fortes (destaques) gerado pela IA"
+    },
+    "weaknesses": {
+      "type": "string",
+      "description": "Texto com os pontos fracos gerado pela IA"
+    },
+    "actionPlan": {
+      "type": "string",
+      "description": "Texto com o plano de a\u00e7\u00e3o sugerido pela IA"
+    },
+    "evaluatorPerception": {
+      "type": "string",
+      "description": "Resumo narrativo da percep\u00e7\u00e3o geral do avaliador sobre a rota (formato ONE PAGE)"
+    },
+    "pillarSummary": {
+      "type": "string",
+      "description": "Resumo dos principais temas/pilares do formul\u00e1rio analisado (formato ONE PAGE)"
+    },
+    "vendorBreakdown": {
+      "type": "string",
+      "description": "An\u00e1lise individual por vendedor visitado (formato ONE PAGE)"
+    },
+    "generationDate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data em que o insight foi gerado"
+    },
+    "generatedByUserId": {
+      "type": "string",
+      "description": "ID do administrador que gerou o insight"
+    },
+    "generatedByUserName": {
+      "type": "string",
+      "description": "Nome do administrador que gerou o insight"
+    }
+  },
+  "required": [
+    "formId",
+    "formTitle",
+    "analysisType",
+    "analysisSubjectName",
+    "period",
+    "generationDate",
+    "generatedByUserId"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.analysisSubjectName": "{{user.full_name}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "SolicitacaoItem",
+  "type": "object",
+  "properties": {
+    "solicitacao_id": {
+      "type": "string",
+      "description": "ID da solicita\u00e7\u00e3o principal"
+    },
+    "material_id": {
+      "type": "string",
+      "description": "ID do material solicitado"
+    },
+    "quantidade": {
+      "type": "number",
+      "description": "Quantidade do material solicitado"
+    }
+  },
+  "required": [
+    "solicitacao_id",
+    "material_id",
+    "quantidade"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
